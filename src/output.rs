@@ -21,6 +21,7 @@ pub fn print_ngrams(vec: &[([char; 3], u32)], ngrams: u32, title: String, args: 
         table.with(Style::sharp());
         println!("{table}");
     } else {
+        println!("compact");
         let mut output = String::new();
         for line in vec.iter().take(max_range).skip(min_range) {
             output.push_str(
@@ -85,7 +86,7 @@ impl LayoutDisplay<'_> {
 
         layout_table.with(Style::sharp());
         let general_stats = vec![
-            "Score", "Fspeed", "Heatmap", "Alt", "SFR", "Red", "Weak Red",
+            "Score", "Fspeed", "Heatmap", "Alt", "SFR", "SKS", "Red", "Weak Red",
         ];
         let general = table_from_hashmap(general_stats, self.stats.clone());
 
@@ -186,6 +187,7 @@ fn get_stats_hash(stats: &Stats) -> AHashMap<&str, f32> {
         ("SFB", stats.sfb as f32 * 100.0 / stats.chars as f32),
         ("SFR", stats.sfr as f32 * 100.0 / stats.chars as f32),
         ("SFS", stats.sfs as f32 * 100.0 / stats.skipgrams as f32),
+        ("SKS", stats.sks as f32 * 100.0 / stats.skipgrams as f32),
         ("LSB", stats.lsb as f32 * 100.0 / stats.chars as f32),
         ("LSS", stats.lss as f32 * 100.0 / stats.skipgrams as f32),
         ("HSB", stats.hsb as f32 * 100.0 / stats.chars as f32),

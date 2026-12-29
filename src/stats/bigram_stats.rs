@@ -30,13 +30,13 @@ pub fn bigram_stats(
     match stat {
         Bigram::SFB => {
             stats.sfb += 1;
-            let penalty = 5 * finger_weights[&key1.finger] * distance(key1, key2) as i64;
+            let penalty = 10 * finger_weights[&key1.finger] * distance(key1, key2) as i64;
             stats.fspeed += penalty;
             (command == "sfb", 5 * penalty)
         }
         Bigram::SFR => {
             stats.sfr += 1;
-            let penalty = 2 * finger_weights[&key1.finger];
+            let penalty = 5 * finger_weights[&key1.finger];
             stats.fspeed += penalty;
             (command == "sfr", penalty)
         }
@@ -119,9 +119,15 @@ pub fn skipgram_stats(
     match stat {
         Bigram::SFB => {
             stats.sfs += 1;
-            let penalty = finger_weights[&key1.finger] * distance(key1, key2) as i64;
+            let penalty = 2 * finger_weights[&key1.finger] * distance(key1, key2) as i64;
             stats.fspeed += penalty;
             command == "sfb"
+        }
+        Bigram::SFR => {
+            stats.sks += 1;
+            let penalty = finger_weights[&key1.finger] * distance(key1, key2) as i64;
+            stats.fspeed += penalty;
+            command == "sks"
         }
         Bigram::FSB => {
             stats.fss += 1;

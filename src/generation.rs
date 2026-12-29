@@ -98,7 +98,7 @@ fn generate(
                 && new_layout.stats.score > layout.stats.score)
             || (algorithm == Algorithm::Hybrid && temperature <= hill_switch_temp)
         {
-            let mut data_file = OpenOptions::new()
+            /* let mut data_file = OpenOptions::new()
                 .append(true)
                 .open("data.txt")
                 .expect("cannot open file");
@@ -113,7 +113,7 @@ fn generate(
                     )
                     .as_bytes(),
                 )
-                .expect("write failed");
+                .expect("write failed"); */
             /* if new_layout.stats.score >= required_score {
                 //println!("1 {} {}", algorithm, start.elapsed().as_millis());
                 return new_layout;

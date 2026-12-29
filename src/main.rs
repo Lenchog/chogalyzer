@@ -49,6 +49,7 @@ fn main() {
         "sfb" => output::print_ngrams(&ngram_vec, stats.chars, "SFB".to_string(), &args),
         "sfr" => output::print_ngrams(&ngram_vec, stats.chars, "SFR".to_string(), &args),
         "sfs" => output::print_ngrams(&ngram_vec, stats.skipgrams, "SFS".to_string(), &args),
+        "sks" => output::print_ngrams(&ngram_vec, stats.skipgrams, "SKS".to_string(), &args),
         "lsbs" => output::print_ngrams(&ngram_vec, stats.chars, "LSB".to_string(), &args),
         "lss" => output::print_ngrams(&ngram_vec, stats.skipgrams, "LSS".to_string(), &args),
         "fsb" => output::print_ngrams(&ngram_vec, stats.chars, "FSB".to_string(), &args),

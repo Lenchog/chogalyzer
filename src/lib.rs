@@ -115,6 +115,9 @@ pub struct Stats {
     /// Same Finger Skipgram
     /// e.g. `e_d` on Qwerty
     sfs: i64,
+    /// Same Key Skipgram
+    /// e.g. `e_e`
+    sks: i64,
     /// Lateral Stretch Bigram
     /// e.g. `dg` on Qwerty
     lsb: i64,
@@ -270,7 +273,7 @@ pub fn load_corpus(corpus_name: &str, layout_name: &str) -> String {
 /// Standalone function that converts functions from Whirl to something else so I can try it out
 // TODO make it work for other layouts
 pub fn convert_corpus(new_layout_name: &str, corpus_name: &str) {
-    let old_layout_name: &String = &String::from("whirl.txt");
+    let old_layout_name: &String = &String::from("chog-v2.txt");
     let old_layout = load_layout(old_layout_name);
     let new_layout = load_layout(new_layout_name);
     let old_magic_rules = load_magic_rules(old_layout_name);
